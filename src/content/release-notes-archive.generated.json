@@ -1,0 +1,28 @@
+{
+    "releases": [
+        {
+            "version": "v0.0.3",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "전달 · 미전달 구분을 kibo-ktop 과 같게 반영"
+            ]
+        },
+        {
+            "version": "v0.0.2",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드 표시 · 초안 검사를 kibo-ktop 과 같게 맞춤"
+            ]
+        },
+        {
+            "version": "v0.0.1",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "저장소 주소를 yhwalee0418 계정으로 지정",
+                "미리보기 복사 오류 수정 · 예시 카드 옵션 추가",
+                "handoff 검사에 걸리는 사이트 설정 주석 문구 수정",
+                "연습 저장소 초기 설정"
+            ]
+        }
+    ]
+}
