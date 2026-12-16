@@ -1,6 +1,42 @@
 {
     "releases": [
         {
+            "version": "v0.0.8",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "버전 업데이트 표 — 스크롤 영역 없애기"
+                },
+                "작업 성격: 스타일 / 검토: 가볍게 — 표 안 가로 스크롤까지 없애 스크롤 영역이 없음, 서비스 화면 영향 없음",
+                "확인 화면: 퍼블리싱 인덱스(/publishing-guide/) 버전 업데이트 표",
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "[스타일] 버전 업데이트 표 가로 스크롤 삭제",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "변경",
+                            "value": ".release-table 의 overflow-x: auto 삭제\n.release-table table 의 min-width 672 삭제"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "버전 업데이트 표 안에 스크롤 영역 없음(세로 · 가로 모두), 페이지와 함께 내려감"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/98a799f2b855d0765cb439f76ac6a56fc7adbca6)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "version": "v0.0.7",
             "releasedAt": "2026-12-16",
             "changes": [
