@@ -1,20 +1,109 @@
-// release-notes.generated.json 을 카드로 그린다 — kibo-ktop 퍼블리싱 인덱스의 릴리즈 노트 표와 같은 데이터 구조.
-const MODE_LABEL = {diff: 'Diff 확인', new: '신규 추가', overwrite: '덮어쓰기', delete: '삭제'}
+// release-notes.generated.json 을 카드로 그린다.
+// kibo-ktop 의 src/components/custom/release-note-change-list.tsx 와 같은 규칙으로 그린다:
+//   작업 묶음 상자 · 검토 배지 · 카드 종류별 색 · [태그] 제목 · 대상 고정폭 · 여러 줄은 목록 · 커밋 링크 · AI 적용 내용 버튼
+const HANDOFF_PRESENTATION = {
+    diff: {label: 'Diff 확인', color: 'info'},
+    new: {label: '신규 추가', color: 'success'},
+    overwrite: {label: '덮어쓰기', color: 'purple'},
+    delete: {label: '삭제', color: 'error'},
+}
+const WORK_NATURE_PREFIX = '작업 성격:'
+const WORK_NATURE_PATTERN = /^작업 성격:\s*(.+?)\s*\/\s*검토:\s*(가볍게|보통|꼼꼼히)\s*(?:—\s*(.+))?$/
+const REVIEW_LEVEL_COLOR = {가볍게: 'success', 보통: 'warning', 꼼꼼히: 'error'}
+const AI_GUIDE_LABEL = 'AI 적용 내용'
+const AI_ATTACHMENT_LABEL = 'AI 첨부'
+// 원본과 같다 — 일반 문장에서는 이 사이트 내부 링크(컴포넌트 가이드 · 기업 · 기관 화면)만 새 창 링크가 되고,
+// 그 밖의 마크다운 링크는 글자 그대로 남는다.
+const INTERNAL_LINK_PATTERN = /\[([^\]]+)\]\((\/(?:component-guide|corp|org)\/[^)\s]+)\)/g
+const COMMIT_LINK_PATTERN = /\[([^\]]+)\]\((https:\/\/github\.com\/[^)\s]+)\)/g
 
 const escapeHtml = (value) =>
     String(value).replace(/[&<>"']/g, (char) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[char])
+const newWindowLink = (href, text) =>
+    `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)} ↗<span class="sr-only"> (새 창)</span></a>`
+const badge = (text, color) => `<span class="badge badge-${color}">${escapeHtml(text)}</span>`
 
-// [제목](주소) 마크다운 링크만 새 창 링크로 바꾼다.
-const renderInline = (value) =>
-    escapeHtml(value).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+const renderText = (change) => {
+    let html = ''
+    let cursor = 0
+    for (const match of change.matchAll(INTERNAL_LINK_PATTERN)) {
+        html += escapeHtml(change.slice(cursor, match.index)) + newWindowLink(match[2], match[1])
+        cursor = match.index + match[0].length
+    }
+    return html + escapeHtml(change.slice(cursor))
+}
 
-const renderChange = (change) => {
-    if (typeof change === 'string') return `<li>${renderInline(change)}</li>`
-    if (change.type === 'group') return `</ul><div class="group">${renderInline(change.title)}</div><ul>`
+const commitLinks = (label, value) => {
+    if (!['커밋', 'GitHub Diff', 'Diff 링크'].includes(label)) return []
+    const links = Array.from(value.matchAll(COMMIT_LINK_PATTERN), (match) => ({href: match[2], text: match[1]}))
+    if (links.length > 0) return links
+    return value.startsWith('https://github.com/') ? [{href: value, text: '변경사항 보기'}] : []
+}
+
+const renderDetailValue = (label, value) => {
+    const links = commitLinks(label, value)
+    if (links.length > 0) return links.map(({href, text}) => newWindowLink(href, text)).join('<span class="dot">·</span>')
+    return renderText(value)
+}
+
+const aiGuides = []
+const renderHandoff = (change) => {
+    const {label, color} = HANDOFF_PRESENTATION[change.mode]
+    const titleMatch = /^\[([^\]]+)\]\s*(.+)$/.exec(change.title)
+    const titleText = titleMatch?.[2] ?? change.title
+    const title = `${titleMatch ? `<b>[${escapeHtml(titleMatch[1])}]</b> ` : ''}${escapeHtml(titleText)}`
+    const attachment = change.details.find((detail) => detail.label === AI_ATTACHMENT_LABEL)?.value
     const details = change.details
-        .map(({label, value}) => `<dt>${escapeHtml(label)}</dt><dd>${renderInline(value)}</dd>`)
+        .map((detail) => {
+            if (detail.label === AI_ATTACHMENT_LABEL) return ''
+            if (detail.label === AI_GUIDE_LABEL) {
+                aiGuides.push({title: titleText, text: detail.value, attachment})
+                return `<dt>${escapeHtml(detail.label)}</dt><dd><button type="button" class="ai-button" data-ai="${aiGuides.length - 1}">AI 적용 내용 보기</button></dd>`
+            }
+            const values = detail.value.split('\n').filter(Boolean)
+            const valueClass = detail.label === '대상' ? ' class="mono"' : ''
+            const body =
+                values.length > 1
+                    ? `<ul>${values.map((value) => `<li>${renderDetailValue(detail.label, value)}</li>`).join('')}</ul>`
+                    : renderDetailValue(detail.label, values[0] ?? detail.value)
+            return `<dt>${escapeHtml(detail.label)}</dt><dd${valueClass}>${body}</dd>`
+        })
         .join('')
-    return `</ul><div class="handoff mode-${change.mode}"><span class="badge">${MODE_LABEL[change.mode]}</span><strong>${renderInline(change.title)}</strong><dl>${details}</dl></div><ul>`
+    return `<div class="handoff"><div class="handoff-head">${badge(label, color)}<strong>${title}</strong></div><dl>${details}</dl></div>`
+}
+
+const renderWorkNature = (change) => {
+    const match = WORK_NATURE_PATTERN.exec(change)
+    if (!match) return `<span class="bullet">${renderText(change)}</span>`
+    const [, nature, level, note] = match
+    return `<div class="work-nature">${badge(`검토: ${level}`, REVIEW_LEVEL_COLOR[level])}<strong>${escapeHtml(nature)}</strong>${note ? `<span class="muted">${escapeHtml(note)}</span>` : ''}</div>`
+}
+
+const renderItems = (items) =>
+    `<ul class="items">${items
+        .map((change) => {
+            if (typeof change === 'string' && change.startsWith(WORK_NATURE_PREFIX)) return `<li>${renderWorkNature(change)}</li>`
+            if (typeof change === 'string') return `<li><span class="bullet">${renderText(change)}</span></li>`
+            if (change.type === 'handoff') return `<li>${renderHandoff(change)}</li>`
+            return ''
+        })
+        .join('')}</ul>`
+
+// 작업 묶음으로 나눈다 — 묶음 머리(group) 뒤로 다음 머리 전까지가 한 작업이다. 첫 머리 앞 항목은 제목 없는 묶음.
+const renderChanges = (changes) => {
+    const sections = []
+    for (const change of changes) {
+        if (typeof change === 'object' && change.type === 'group') sections.push({title: change.title, items: []})
+        else if (sections.length === 0) sections.push({items: [change]})
+        else sections.at(-1).items.push(change)
+    }
+    return sections
+        .map((section) => {
+            if (!section.title) return renderItems(section.items)
+            const cardCount = section.items.filter((item) => typeof item === 'object' && item.type === 'handoff').length
+            return `<section class="work" aria-label="${escapeHtml(section.title)}"><header>${badge('작업', 'outline')}<h4>${escapeHtml(section.title)}</h4><span class="muted">카드 ${cardCount}개</span></header>${renderItems(section.items)}</section>`
+        })
+        .join('')
 }
 
 const [{version}, {releases}] = await Promise.all([
@@ -29,6 +118,20 @@ document.getElementById('release-notes').innerHTML =
         : releases
               .map(
                   (release) =>
-                      `<section class="card release"><h3>${release.version} <span class="muted">${release.releasedAt}</span></h3><ul>${release.changes.map(renderChange).join('')}</ul></section>`,
+                      `<section class="card release"><h3>${release.version} <span class="muted">${release.releasedAt}</span></h3>${renderChanges(release.changes)}</section>`,
               )
               .join('')
+
+// AI 적용 내용 — 원본처럼 카드에 펼치지 않고 버튼 → 창(텍스트 복사)으로 보인다.
+const dialog = document.createElement('dialog')
+dialog.className = 'ai-dialog'
+document.body.append(dialog)
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-ai]')
+    if (!button) return
+    const guide = aiGuides[Number(button.dataset.ai)]
+    dialog.innerHTML = `<h3>${escapeHtml(guide.title)}</h3>${guide.attachment ? `<p class="muted">${escapeHtml(guide.attachment)}</p>` : ''}<pre>${escapeHtml(guide.text)}</pre><div class="dialog-actions"><button type="button" data-copy>복사</button><button type="button" data-close>닫기</button></div>`
+    dialog.querySelector('[data-copy]').onclick = () => navigator.clipboard.writeText(guide.text)
+    dialog.querySelector('[data-close]').onclick = () => dialog.close()
+    dialog.showModal()
+})

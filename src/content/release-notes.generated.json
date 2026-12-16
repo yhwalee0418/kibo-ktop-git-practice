@@ -1,6 +1,13 @@
 {
     "releases": [
         {
+            "version": "v0.0.2",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드 표시 · 초안 검사를 kibo-ktop 과 같게 맞춤"
+            ]
+        },
+        {
             "version": "v0.0.1",
             "releasedAt": "2026-12-16",
             "changes": [
