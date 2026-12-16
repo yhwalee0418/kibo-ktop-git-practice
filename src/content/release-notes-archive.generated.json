@@ -1,6 +1,13 @@
 {
     "releases": [
         {
+            "version": "v0.0.5",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "전달 안 됨 표시를 섹션 제목 한 곳으로 정리"
+            ]
+        },
+        {
             "version": "v0.0.4",
             "releasedAt": "2026-12-16",
             "changes": [
