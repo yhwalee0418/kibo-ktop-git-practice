@@ -1,6 +1,46 @@
 {
     "releases": [
         {
+            "version": "v0.1.1",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "공통 스타일 — 쓰지 않는 클래스 정리"
+                },
+                "작업 성격: 스타일 정리 / 검토: 가볍게 — 어느 화면에서도 쓰지 않는 클래스만 지움, 화면 모양 변화 없음",
+                "확인 화면: [메인](/pages/main.html)",
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "[스타일] 작업 흐름 화면 전용 클래스 삭제",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "변경",
+                            "value": ".flow · .flow-map · .flow-step · .step-no 삭제\n.prompt · .cmd · .check · .notice 삭제"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "서비스 화면 · 컴포넌트 가이드 모양 변화 없음(지운 클래스는 전달본의 어느 화면에서도 쓰지 않음)"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[메인](/pages/main.html) · [로그인](/pages/login.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/eaa1ecec1e9194ed0f2074b20bd6669a6740f49f)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "version": "v0.1.0",
             "releasedAt": "2026-12-16",
             "changes": [
