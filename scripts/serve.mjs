@@ -12,7 +12,11 @@ createServer(async (request, response) => {
     const filePath = join(root, normalize(pathname.endsWith('/') ? `${pathname}index.html` : pathname))
     if (!filePath.startsWith(root)) return response.writeHead(403).end()
     try {
-        const body = await readFile(filePath)
+        const body = await readFile(filePath).catch((error) => {
+            // 퍼블리싱 인덱스는 전달본에서 /publishing-guide/ 로 옮겨진다 — main 에서 그 링크를 열면 / 의 인덱스를 보여 준다.
+            if (pathname.startsWith('/publishing-guide/')) return readFile(join(root, normalize(pathname.replace('/publishing-guide/', '/')).replace(/\/$/, '/index.html')))
+            throw error
+        })
         response.writeHead(200, {'Content-Type': `${TYPES[extname(filePath)] ?? 'application/octet-stream'}; charset=utf-8`}).end(body)
     } catch {
         response.writeHead(404).end('Not found')

@@ -13,8 +13,9 @@ const REVIEW_LEVEL_COLOR = {가볍게: 'success', 보통: 'warning', 꼼꼼히: 
 const AI_GUIDE_LABEL = 'AI 적용 내용'
 const AI_ATTACHMENT_LABEL = 'AI 첨부'
 // 원본과 같다 — 일반 문장 · 확인 화면 등에서는 이 사이트 내부 링크만 새 창 링크가 되고, 그 밖의 마크다운 링크는 글자 그대로 남는다.
-// kibo-ktop 의 /component-guide · /corp · /org 자리에 연습 저장소의 /component-guide · /pages 를 둔다.
-const INTERNAL_LINK_PATTERN = /\[([^\]]+)\]\((\/(?:component-guide|pages)\/[^)\s]+)\)/g
+// kibo-ktop 의 /component-guide · /corp · /org 자리에 연습 저장소의 /component-guide · /pages 를 두고,
+// 퍼블리싱 인덱스는 전달본 주소 /publishing-guide/ 로 건다(main 에서는 serve.mjs 가 / 로 보여 준다).
+const INTERNAL_LINK_PATTERN = /\[([^\]]+)\]\((\/(?:component-guide|pages|publishing-guide)\/[^)\s]*)\)/g
 const COMMIT_LINK_PATTERN = /\[([^\]]+)\]\((https:\/\/github\.com\/[^)\s]+)\)/g
 
 const escapeHtml = (value) =>

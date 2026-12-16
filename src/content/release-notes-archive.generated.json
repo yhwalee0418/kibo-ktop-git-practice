@@ -1,6 +1,77 @@
 {
     "releases": [
         {
+            "version": "v0.0.9",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "릴리즈 카드 — 카드마다 커밋 링크 · 관련 화면 링크"
+                },
+                "작업 성격: 문서 / 검토: 가볍게 — 퍼블리싱 인덱스 카드에 링크만 추가, 서비스 화면 영향 없음",
+                "확인 화면: [퍼블리싱 인덱스](/publishing-guide/) 버전 업데이트 표",
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 퍼블리싱 인덱스 링크 표시",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/release-notes.js\nscripts/serve.mjs"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/) 형식도 새 창 링크로 표시, 개발 서버에서 /publishing-guide/ 주소로 인덱스가 열림"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/5702f22f7892bca674874b7ea56ce144e11bc887)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 지난 카드에 관련 화면 링크 추가",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/content/release-notes.generated.json\nsrc/content/release-notes-archive.generated.json"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 release-notes.js 와 한 번에 적용"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "v0.0.1~v0.0.8 의 모든 카드 끝에 확인 화면 링크 · 커밋 링크를 붙임"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/) · [버전 업데이트 아카이브](/component-guide/release-archive.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/a8217b381be38781ad5dac9e618c17d6f92e6318)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "version": "v0.0.8",
             "releasedAt": "2026-12-16",
             "changes": [
@@ -10,7 +81,7 @@
                     "title": "버전 업데이트 표 — 스크롤 영역 없애기"
                 },
                 "작업 성격: 스타일 / 검토: 가볍게 — 표 안 가로 스크롤까지 없애 스크롤 영역이 없음, 서비스 화면 영향 없음",
-                "확인 화면: 퍼블리싱 인덱스(/publishing-guide/) 버전 업데이트 표",
+                "확인 화면: [퍼블리싱 인덱스](/publishing-guide/) 버전 업데이트 표",
                 {
                     "type": "handoff",
                     "mode": "diff",
@@ -27,6 +98,10 @@
                         {
                             "label": "결과",
                             "value": "버전 업데이트 표 안에 스크롤 영역 없음(세로 · 가로 모두), 페이지와 함께 내려감"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
                         },
                         {
                             "label": "커밋",
@@ -46,7 +121,7 @@
                     "title": "버전 업데이트 표 — 높이 제한 없이 모두 보이기"
                 },
                 "작업 성격: 스타일 / 검토: 가볍게 — 표 안 스크롤을 없애고 페이지와 함께 내려가게 함, 서비스 화면 영향 없음",
-                "확인 화면: 퍼블리싱 인덱스(/publishing-guide/) 버전 업데이트 표",
+                "확인 화면: [퍼블리싱 인덱스](/publishing-guide/) 버전 업데이트 표",
                 {
                     "type": "handoff",
                     "mode": "diff",
@@ -63,6 +138,10 @@
                         {
                             "label": "결과",
                             "value": "버전 업데이트 표가 높이 제한 없이 모두 보임"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
                         },
                         {
                             "label": "커밋",
@@ -82,7 +161,7 @@
                     "title": "버전 업데이트 — 지난 버전도 카드로 · 접어서 표시"
                 },
                 "작업 성격: 문서 / 검토: 가볍게 — 퍼블리싱 인덱스 버전 업데이트 표만 바뀜, 서비스 화면 영향 없음",
-                "확인 화면: 퍼블리싱 인덱스(/publishing-guide/) 버전 업데이트 표 · [버전 업데이트 아카이브](/component-guide/release-archive.html)",
+                "확인 화면: [퍼블리싱 인덱스](/publishing-guide/) 버전 업데이트 표 · [버전 업데이트 아카이브](/component-guide/release-archive.html)",
                 {
                     "type": "handoff",
                     "mode": "overwrite",
@@ -99,6 +178,10 @@
                         {
                             "label": "내용",
                             "value": "커밋 제목만 있던 지난 릴리스를 작업 · 검토 배지 · 카드 · 커밋 링크 형식으로 옮김"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/) · [버전 업데이트 아카이브](/component-guide/release-archive.html)"
                         },
                         {
                             "label": "커밋",
@@ -122,6 +205,10 @@
                         {
                             "label": "결과",
                             "value": "서비스 화면 모양은 그대로"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
                         },
                         {
                             "label": "커밋",
@@ -149,6 +236,10 @@
                         {
                             "label": "내용",
                             "value": "최신 버전은 카드를 펼쳐 보이고, 지난 버전은 작업 이름 · 카드 수만 보이게 접음(눌러서 펼침)"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/) · [버전 업데이트 아카이브](/component-guide/release-archive.html)"
                         },
                         {
                             "label": "커밋",
@@ -225,6 +316,10 @@
                             "value": "서비스 화면 모양은 그대로"
                         },
                         {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/) · [컴포넌트 가이드](/component-guide/index.html)"
+                        },
+                        {
                             "label": "커밋",
                             "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/141958589f34965a45ddd4fa43097bb2e4c04805)"
                         }
@@ -252,6 +347,10 @@
                             "value": "버전 | 릴리스 | 변경사항 표, 최신 버전 줄 강조, 화면 · 가이드 링크를 새 창 링크로"
                         },
                         {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/) · [버전 업데이트 아카이브](/component-guide/release-archive.html)"
+                        },
+                        {
                             "label": "커밋",
                             "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/141958589f34965a45ddd4fa43097bb2e4c04805)"
                         }
@@ -272,7 +371,7 @@
                         },
                         {
                             "label": "확인 화면",
-                            "value": "퍼블리싱 인덱스(/publishing-guide/)"
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
                         },
                         {
                             "label": "커밋",
@@ -357,6 +456,10 @@
                             "value": "링크를 공유할 때 보이는 서비스 공유 이미지(1200×630) — 같은 이름으로 덮어쓰면 교체"
                         },
                         {
+                            "label": "확인 화면",
+                            "value": "[메인](/pages/main.html) · [로그인](/pages/login.html)"
+                        },
+                        {
                             "label": "커밋",
                             "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/1b757e778cce510b3d9593e2bea11a3660d64eda)"
                         }
@@ -430,6 +533,10 @@
                             "value": "지정한 파일만 교체"
                         },
                         {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
+                        },
+                        {
                             "label": "커밋",
                             "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/1b757e778cce510b3d9593e2bea11a3660d64eda)"
                         }
@@ -465,6 +572,10 @@
                             "value": "서비스 화면 모양은 그대로, 퍼블리싱 인덱스 카드만 바뀜"
                         },
                         {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
+                        },
+                        {
                             "label": "커밋",
                             "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/17a032986ba1ea635f374e3702962b31a5d1b106)"
                         }
@@ -490,6 +601,10 @@
                         {
                             "label": "내용",
                             "value": "작업 상자 · 검토 배지 · [태그] 제목 · 대상 고정폭 · 커밋 링크 · AI 적용 내용 버튼"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
                         },
                         {
                             "label": "커밋",
@@ -528,6 +643,10 @@
                             "value": "색 · 글자 · 카드 · 표 공통 스타일"
                         },
                         {
+                            "label": "확인 화면",
+                            "value": "[메인](/pages/main.html) · [로그인](/pages/login.html)"
+                        },
+                        {
                             "label": "커밋",
                             "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e212beabd91ad11056921c949c93f4197f57b7c5)"
                         }
@@ -549,6 +668,10 @@
                         {
                             "label": "내용",
                             "value": "서비스 이름 · 주소 · 검색 수집 허용 값 — 배포 전 [프론트엔드 연동] 주석의 SITE_URL 을 실제 주소로 교체"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[메인](/pages/main.html) · [로그인](/pages/login.html)"
                         },
                         {
                             "label": "커밋",
@@ -629,7 +752,7 @@
                         },
                         {
                             "label": "확인 화면",
-                            "value": "퍼블리싱 인덱스(/publishing-guide/)"
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
                         },
                         {
                             "label": "커밋",
