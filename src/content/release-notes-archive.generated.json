@@ -1,6 +1,42 @@
 {
     "releases": [
         {
+            "version": "v0.0.7",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "버전 업데이트 표 — 높이 제한 없이 모두 보이기"
+                },
+                "작업 성격: 스타일 / 검토: 가볍게 — 표 안 스크롤을 없애고 페이지와 함께 내려가게 함, 서비스 화면 영향 없음",
+                "확인 화면: 퍼블리싱 인덱스(/publishing-guide/) 버전 업데이트 표",
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "[스타일] 버전 업데이트 표 높이 제한 삭제",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "변경",
+                            "value": ".release-table 의 max-height 400 · 세로 스크롤 삭제(가로 스크롤만 유지)\n.release-table.is-full 삭제"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "버전 업데이트 표가 높이 제한 없이 모두 보임"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/a80ee222ebdc369dbffe18055dfa9de6a8084e50)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "version": "v0.0.6",
             "releasedAt": "2026-12-16",
             "changes": [

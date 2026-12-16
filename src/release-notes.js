@@ -127,7 +127,7 @@ const [{version}, {releases}] = await Promise.all([
 
 const currentVersion = document.getElementById('current-version')
 if (currentVersion) currentVersion.textContent = version
-// 버전 업데이트 표 — kibo-ktop 퍼블리싱 인덱스와 같은 구성: 버전 | 릴리스 | 변경사항, 최신 버전 행 강조, 높이 400 안에서 스크롤.
+// 버전 업데이트 표 — kibo-ktop 퍼블리싱 인덱스와 같은 구성: 버전 | 릴리스 | 변경사항, 최신 버전 행 강조. 높이 제한 없이 모두 보인다.
 container.innerHTML =
     releases.length === 0
         ? '<p class="muted">아직 릴리스가 없습니다. work → main 머지 후 GitHub Actions 가 첫 릴리스를 만듭니다.</p>'
