@@ -1,6 +1,13 @@
 {
     "releases": [
         {
+            "version": "v0.1.5",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "release-changes 주석을 지금 쓰는 곳에 맞게 수정"
+            ]
+        },
+        {
             "version": "v0.1.4",
             "releasedAt": "2026-12-16",
             "changes": [
