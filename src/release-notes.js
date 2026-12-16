@@ -24,7 +24,13 @@ const newWindowLink = (href, text) =>
     `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)} ↗<span class="sr-only"> (새 창)</span></a>`
 const badge = (text, color) => `<span class="badge badge-${color}">${escapeHtml(text)}</span>`
 
-const renderText = (change) => {
+// 링크는 확인 화면 · 영향 화면 · 커밋 줄에만 단다. 내용 · 변경 · 결과 같은 설명 줄에 링크를 써도 글자만 보인다(헷갈리지 않게).
+const SCREEN_LINK_LABELS = ['확인 화면', '영향 화면']
+const MARKDOWN_LINK_PATTERN = /\[([^\]]+)\]\([^)\s]+\)/g
+const isScreenLine = (text) => SCREEN_LINK_LABELS.some((label) => text.startsWith(`${label}:`))
+
+const renderText = (change, linked = isScreenLine(change)) => {
+    if (!linked) return escapeHtml(change.replace(MARKDOWN_LINK_PATTERN, '$1'))
     let html = ''
     let cursor = 0
     for (const match of change.matchAll(INTERNAL_LINK_PATTERN)) {
@@ -44,7 +50,7 @@ const commitLinks = (label, value) => {
 const renderDetailValue = (label, value) => {
     const links = commitLinks(label, value)
     if (links.length > 0) return links.map(({href, text}) => newWindowLink(href, text)).join('<span class="dot">·</span>')
-    return renderText(value)
+    return renderText(value, SCREEN_LINK_LABELS.includes(label))
 }
 
 const aiGuides = []
@@ -123,7 +129,7 @@ const renderCollapsed = (changes) => {
 const container = document.getElementById('release-notes')
 const [{version}, {releases}] = await Promise.all([
     fetch('/content/version.generated.json').then((response) => response.json()),
-    fetch(container.dataset.source).then((response) => response.json()),
+    fetch(container.dataset.source, {cache: 'no-store'}).then((response) => response.json()),
 ])
 
 const currentVersion = document.getElementById('current-version')
@@ -135,6 +141,7 @@ container.innerHTML =
         : `<div class="release-table${container.dataset.full ? ' is-full' : ''}" role="region" aria-labelledby="release-notes-title"><table><caption class="sr-only">버전별 릴리스 날짜와 주요 변경사항</caption><thead><tr><th scope="col" class="col-version">버전</th><th scope="col" class="col-date">릴리스</th><th scope="col">변경사항</th></tr></thead><tbody>${releases
               .map(
                   (release, index) =>
+                      // npm run preview 로 만든 줄도 kibo-ktop 처럼 릴리스된 줄과 똑같이 보인다(따로 표시하지 않음).
                       `<tr${index === 0 ? ' class="is-latest"' : ''}><th scope="row" class="col-version">${escapeHtml(release.version)}</th><td class="col-date"><time datetime="${escapeHtml(release.releasedAt)}">${escapeHtml(release.releasedAt)}</time></td><td>${index === 0 ? renderChanges(release.changes) : renderCollapsed(release.changes)}</td></tr>`,
               )
               .join('')}</tbody></table></div>`

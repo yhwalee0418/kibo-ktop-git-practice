@@ -1,6 +1,110 @@
 {
     "releases": [
         {
+            "version": "v0.1.0",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "릴리즈 카드 — 링크는 확인 화면 · 커밋 줄에만"
+                },
+                "작업 성격: 문서 / 검토: 가볍게 — 퍼블리싱 인덱스 버전 업데이트 표의 링크 표시만 바뀜, 서비스 화면 영향 없음",
+                "확인 화면: [퍼블리싱 인덱스](/publishing-guide/)",
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 설명 줄의 링크를 글자로 표시",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/release-notes.js"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "확인 화면 · 영향 화면 · 커밋 줄만 링크로 보이고, 변경 · 결과 · 내용 줄은 링크를 써도 글자만 보임"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/63270578301ad65986498f0a887a71688f34585f)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 지난 카드 내용 줄의 링크 정리",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/content/release-notes.generated.json\nsrc/content/release-notes-archive.generated.json"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 release-notes.js 와 한 번에 적용"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "v0.0.9 카드 내용 줄에 들어 있던 링크를 작업 설명 글자로 바꿈"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[버전 업데이트 아카이브](/component-guide/release-archive.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/d478af3c3af127d13cb8f2b71eba4bb62f238b2a)"
+                        }
+                    ]
+                },
+                {
+                    "type": "group",
+                    "title": "공통 스타일 — 퍼블리셔 작업 화면용 클래스 추가"
+                },
+                "작업 성격: 스타일 / 검토: 가볍게 — 새 클래스만 추가, 서비스 화면 모양은 그대로",
+                "확인 화면: [메인](/pages/main.html)",
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "[스타일] 작업 흐름 화면용 클래스 추가",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "변경",
+                            "value": ".flow · .flow-step · .step-no · .prompt · .cmd · .check · .notice 추가\n.workflow-link 추가"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "기존 화면 모양 변화 없음(새 클래스는 퍼블리셔 작업 화면에서만 사용)"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[메인](/pages/main.html) · [로그인](/pages/login.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/1a042b100875a915a441538ed3313e0ac0cfdc3a)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "version": "v0.0.9",
             "releasedAt": "2026-12-16",
             "changes": [
@@ -26,7 +130,7 @@
                         },
                         {
                             "label": "내용",
-                            "value": "[퍼블리싱 인덱스](/publishing-guide/) 형식도 새 창 링크로 표시, 개발 서버에서 /publishing-guide/ 주소로 인덱스가 열림"
+                            "value": "퍼블리싱 인덱스 주소(/publishing-guide/)도 확인 화면 링크로 표시, 개발 서버에서 /publishing-guide/ 주소로 인덱스가 열림"
                         },
                         {
                             "label": "확인 화면",
