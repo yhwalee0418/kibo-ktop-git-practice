@@ -1,6 +1,13 @@
 {
     "releases": [
         {
+            "version": "v0.1.2",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "작업 흐름 연습 화면에 kibo-ktop 과 다른 점 추가"
+            ]
+        },
+        {
             "version": "v0.1.1",
             "releasedAt": "2026-12-16",
             "changes": [
