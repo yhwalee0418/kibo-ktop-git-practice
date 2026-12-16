@@ -60,3 +60,9 @@ th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
 .handoff-tag { display: inline-block; vertical-align: middle; margin-left: 6px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; }
 .handoff-tag.is-in { background: #e1f5ea; color: #137a43; }
 .handoff-tag.is-out { background: #fde4e8; color: #b42340; }
+.release-collapse > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.release-collapse > summary::-webkit-details-marker { display: none; }
+.release-collapse > summary::before { content: '▸'; color: var(--muted); }
+.release-collapse[open] > summary::before { content: '▾'; }
+.release-collapse > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+.release-collapse-body { margin-top: 12px; }

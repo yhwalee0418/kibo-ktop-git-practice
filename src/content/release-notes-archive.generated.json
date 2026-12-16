@@ -1,41 +1,570 @@
 {
     "releases": [
         {
+            "version": "v0.0.6",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "버전 업데이트 — 지난 버전도 카드로 · 접어서 표시"
+                },
+                "작업 성격: 문서 / 검토: 가볍게 — 퍼블리싱 인덱스 버전 업데이트 표만 바뀜, 서비스 화면 영향 없음",
+                "확인 화면: 퍼블리싱 인덱스(/publishing-guide/) 버전 업데이트 표 · [버전 업데이트 아카이브](/component-guide/release-archive.html)",
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 지난 버전(v0.0.1~v0.0.5) 릴리즈 노트를 카드로 다시 작성",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/content/release-notes.generated.json\nsrc/content/release-notes-archive.generated.json"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "커밋 제목만 있던 지난 릴리스를 작업 · 검토 배지 · 카드 · 커밋 링크 형식으로 옮김"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/c1e0ff797831fcd723cadb578ba187d51d2bb9e2)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "[스타일] 접힌 지난 버전 줄 스타일 추가",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "변경",
+                            "value": ".release-collapse 추가(펼침 ▸/▾ 표시 · 키보드 포커스 테두리)"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "서비스 화면 모양은 그대로"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/ee5f8fa2bb08bcf92d74f965bdd0f7263330c870)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 최신 버전만 펼치고 지난 버전은 접기",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/release-notes.js"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 styles.css 와 한 번에 적용"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "최신 버전은 카드를 펼쳐 보이고, 지난 버전은 작업 이름 · 카드 수만 보이게 접음(눌러서 펼침)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/ee5f8fa2bb08bcf92d74f965bdd0f7263330c870)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "version": "v0.0.5",
             "releasedAt": "2026-12-16",
             "changes": [
-                "전달 안 됨 표시를 섹션 제목 한 곳으로 정리"
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "퍼블리싱 인덱스 — 전달 안 됨 표시 정리"
+                },
+                "작업 성격: 문구 정리 / 검토: 가볍게 — 겹쳐 적힌 안내 문구만 지움, 서비스 화면 영향 없음",
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 퍼블리싱 인덱스 · 컴포넌트 가이드 — 안내 문구 정리",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/index.html\nsrc/component-guide/index.html"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "섹션 제목 옆 배지만 남기고 겹친 안내 줄 삭제"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[컴포넌트 가이드](/component-guide/index.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/1143db17de817f06336d4ffe3f8ca8f0e99d84d8)"
+                        }
+                    ]
+                }
             ]
         },
         {
             "version": "v0.0.4",
             "releasedAt": "2026-12-16",
             "changes": [
-                "버전 업데이트 표 · 전달 구분 표시를 kibo-ktop 과 같게 맞춤"
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "퍼블리싱 인덱스 — 버전 업데이트 표 · 아카이브 · 전달 표시"
+                },
+                "작업 성격: 문서 / 검토: 가볍게 — 퍼블리싱 가이드 화면만 바뀜, 서비스 화면 영향 없음",
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "[스타일] 버전 업데이트 표 · 전달 배지 스타일 추가",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "변경",
+                            "value": ".release-table 추가\n.handoff-tag 추가\n.origin-only 추가"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "서비스 화면 모양은 그대로"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/141958589f34965a45ddd4fa43097bb2e4c04805)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 릴리즈 노트를 버전 업데이트 표로",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/release-notes.js"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 styles.css 와 한 번에 적용"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "버전 | 릴리스 | 변경사항 표, 최신 버전 줄 강조, 화면 · 가이드 링크를 새 창 링크로"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/141958589f34965a45ddd4fa43097bb2e4c04805)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 퍼블리싱 인덱스 — 섹션별 전달 배지",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/index.html"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "퍼블리싱 인덱스(/publishing-guide/)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/141958589f34965a45ddd4fa43097bb2e4c04805)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "new",
+                    "title": "[문서] 버전 업데이트 아카이브",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/component-guide/release-archive.html"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "신규 파일 추가"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[버전 업데이트 아카이브](/component-guide/release-archive.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/141958589f34965a45ddd4fa43097bb2e4c04805)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 컴포넌트 가이드 — 전달 배지",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/component-guide/index.html"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[컴포넌트 가이드](/component-guide/index.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/141958589f34965a45ddd4fa43097bb2e4c04805)"
+                        }
+                    ]
+                }
             ]
         },
         {
             "version": "v0.0.3",
             "releasedAt": "2026-12-16",
             "changes": [
-                "전달 · 미전달 구분을 kibo-ktop 과 같게 반영"
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "공유 이미지 지정 · 컴포넌트 가이드 추가"
+                },
+                "작업 성격: 화면 추가 · 메타 정보 / 검토: 보통 — 모든 화면에 공유 이미지 지정, 컴포넌트 가이드 새로 추가",
+                "확인 화면: [메인](/pages/main.html) · [로그인](/pages/login.html) · [컴포넌트 가이드](/component-guide/index.html)",
+                {
+                    "type": "handoff",
+                    "mode": "new",
+                    "title": "서비스 공유 이미지",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/images/og-image.svg"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "신규 파일 추가"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "링크를 공유할 때 보이는 서비스 공유 이미지(1200×630) — 같은 이름으로 덮어쓰면 교체"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/1b757e778cce510b3d9593e2bea11a3660d64eda)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "화면에 공유 이미지 지정",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/pages/main.html\nsrc/pages/login.html"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 공유 이미지와 한 번에 적용"
+                        },
+                        {
+                            "label": "변경",
+                            "value": "<head> 에 og:image 메타(/images/og-image.svg) 추가"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "링크 공유 카드에 서비스 공유 이미지 표시"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[메인](/pages/main.html) · [로그인](/pages/login.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/1b757e778cce510b3d9593e2bea11a3660d64eda)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "new",
+                    "title": "[문서] 컴포넌트 가이드",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/component-guide/index.html"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "신규 파일 추가"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[컴포넌트 가이드](/component-guide/index.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/1b757e778cce510b3d9593e2bea11a3660d64eda)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 퍼블리싱 인덱스 — 화면 목록에 컴포넌트 가이드 추가",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/index.html"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/1b757e778cce510b3d9593e2bea11a3660d64eda)"
+                        }
+                    ]
+                }
             ]
         },
         {
             "version": "v0.0.2",
             "releasedAt": "2026-12-16",
             "changes": [
-                "카드 표시 · 초안 검사를 kibo-ktop 과 같게 맞춤"
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "퍼블리싱 인덱스 — 릴리즈 카드 모양을 kibo-ktop 과 같게"
+                },
+                "작업 성격: 문서 · 스타일 / 검토: 가볍게 — 퍼블리싱 인덱스의 릴리즈 카드 모양만 바뀜, 서비스 화면 영향 없음",
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "[스타일] 릴리즈 카드 스타일 추가",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "변경",
+                            "value": "작업 묶음 상자 · 검토 배지 · 카드 종류별 색 · AI 적용 내용 창 클래스 추가"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "서비스 화면 모양은 그대로, 퍼블리싱 인덱스 카드만 바뀜"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/17a032986ba1ea635f374e3702962b31a5d1b106)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 릴리즈 카드 그리기",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/release-notes.js"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 styles.css 와 한 번에 적용"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "작업 상자 · 검토 배지 · [태그] 제목 · 대상 고정폭 · 커밋 링크 · AI 적용 내용 버튼"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/17a032986ba1ea635f374e3702962b31a5d1b106)"
+                        }
+                    ]
+                }
             ]
         },
         {
             "version": "v0.0.1",
             "releasedAt": "2026-12-16",
             "changes": [
-                "저장소 주소를 yhwalee0418 계정으로 지정",
-                "미리보기 복사 오류 수정 · 예시 카드 옵션 추가",
-                "handoff 검사에 걸리는 사이트 설정 주석 문구 수정",
-                "연습 저장소 초기 설정"
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "연습 저장소 첫 전달 — 서비스 화면 2개 · 퍼블리싱 인덱스"
+                },
+                "작업 성격: 첫 전달 · 화면 추가 / 검토: 보통 — 전달본의 첫 버전, 모든 파일을 새로 추가",
+                "확인 화면: [메인](/pages/main.html) · [로그인](/pages/login.html)",
+                {
+                    "type": "handoff",
+                    "mode": "new",
+                    "title": "[스타일] 공통 스타일",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "신규 파일 추가"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "색 · 글자 · 카드 · 표 공통 스타일"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e212beabd91ad11056921c949c93f4197f57b7c5)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "new",
+                    "title": "사이트 값",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/constants/site.js"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "신규 파일 추가"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "서비스 이름 · 주소 · 검색 수집 허용 값 — 배포 전 [프론트엔드 연동] 주석의 SITE_URL 을 실제 주소로 교체"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/5906ea4f5514b1a5078db6fa4055996d60a098bc)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "new",
+                    "title": "메인 화면",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/pages/main.html"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "신규 파일 추가"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 styles.css 와 한 번에 적용"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[메인](/pages/main.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e212beabd91ad11056921c949c93f4197f57b7c5)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "new",
+                    "title": "로그인 화면",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/pages/login.html"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "신규 파일 추가"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 styles.css 와 한 번에 적용"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[로그인](/pages/login.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e212beabd91ad11056921c949c93f4197f57b7c5)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 퍼블리싱 인덱스",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/index.html\nsrc/release-notes.js"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "화면 목록 · 현재 버전 · 릴리즈 노트 표시"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "퍼블리싱 인덱스(/publishing-guide/)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e212beabd91ad11056921c949c93f4197f57b7c5)"
+                        }
+                    ]
+                }
             ]
         }
     ]

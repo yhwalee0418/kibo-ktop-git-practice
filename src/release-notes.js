@@ -106,6 +106,19 @@ const renderChanges = (changes) => {
         .join('')
 }
 
+// 지난 버전은 카드를 그대로 두고 접어 둔다 — 최신 버전만 펼쳐 보이고, 나머지는 눌러서 연다.
+// 접힌 줄에는 작업 이름과 카드 수를 보여 어떤 릴리스였는지 바로 알 수 있게 한다.
+const renderCollapsed = (changes) => {
+    const groups = changes.filter((change) => typeof change === 'object' && change.type === 'group').map((change) => change.title)
+    const cardCount = changes.filter((change) => typeof change === 'object' && change.type === 'handoff').length
+    const plain = changes.filter((change) => typeof change === 'string' && !change.startsWith(WORK_NATURE_PREFIX) && change !== '카드는 작업할 순서대로 나열했습니다.')
+    const summary =
+        groups.length > 0
+            ? `${escapeHtml(groups.join(' · '))} <span class="muted">작업 ${groups.length}개 · 카드 ${cardCount}개</span>`
+            : `${escapeHtml(plain.slice(0, 1).join(''))} <span class="muted">변경 ${changes.length}건</span>`
+    return `<details class="release-collapse"><summary>${summary}</summary><div class="release-collapse-body">${renderChanges(changes)}</div></details>`
+}
+
 const container = document.getElementById('release-notes')
 const [{version}, {releases}] = await Promise.all([
     fetch('/content/version.generated.json').then((response) => response.json()),
@@ -121,7 +134,7 @@ container.innerHTML =
         : `<div class="release-table${container.dataset.full ? ' is-full' : ''}" role="region" aria-labelledby="release-notes-title"><table><caption class="sr-only">버전별 릴리스 날짜와 주요 변경사항</caption><thead><tr><th scope="col" class="col-version">버전</th><th scope="col" class="col-date">릴리스</th><th scope="col">변경사항</th></tr></thead><tbody>${releases
               .map(
                   (release, index) =>
-                      `<tr${index === 0 ? ' class="is-latest"' : ''}><th scope="row" class="col-version">${escapeHtml(release.version)}</th><td class="col-date"><time datetime="${escapeHtml(release.releasedAt)}">${escapeHtml(release.releasedAt)}</time></td><td>${renderChanges(release.changes)}</td></tr>`,
+                      `<tr${index === 0 ? ' class="is-latest"' : ''}><th scope="row" class="col-version">${escapeHtml(release.version)}</th><td class="col-date"><time datetime="${escapeHtml(release.releasedAt)}">${escapeHtml(release.releasedAt)}</time></td><td>${index === 0 ? renderChanges(release.changes) : renderCollapsed(release.changes)}</td></tr>`,
               )
               .join('')}</tbody></table></div>`
 
