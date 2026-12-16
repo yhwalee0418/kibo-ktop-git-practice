@@ -1,0 +1,9 @@
+{
+    "name": "kibo-ktop-git-practice-frontend-handoff",
+    "version": "0.0.1",
+    "private": true,
+    "scripts": {
+        "dev": "node scripts/serve.mjs src",
+        "check": "node scripts/check-handoff.mjs"
+    }
+}
