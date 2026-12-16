@@ -12,9 +12,9 @@ const WORK_NATURE_PATTERN = /^작업 성격:\s*(.+?)\s*\/\s*검토:\s*(가볍게
 const REVIEW_LEVEL_COLOR = {가볍게: 'success', 보통: 'warning', 꼼꼼히: 'error'}
 const AI_GUIDE_LABEL = 'AI 적용 내용'
 const AI_ATTACHMENT_LABEL = 'AI 첨부'
-// 원본과 같다 — 일반 문장에서는 이 사이트 내부 링크(컴포넌트 가이드 · 기업 · 기관 화면)만 새 창 링크가 되고,
-// 그 밖의 마크다운 링크는 글자 그대로 남는다.
-const INTERNAL_LINK_PATTERN = /\[([^\]]+)\]\((\/(?:component-guide|corp|org)\/[^)\s]+)\)/g
+// 원본과 같다 — 일반 문장 · 확인 화면 등에서는 이 사이트 내부 링크만 새 창 링크가 되고, 그 밖의 마크다운 링크는 글자 그대로 남는다.
+// kibo-ktop 의 /component-guide · /corp · /org 자리에 연습 저장소의 /component-guide · /pages 를 둔다.
+const INTERNAL_LINK_PATTERN = /\[([^\]]+)\]\((\/(?:component-guide|pages)\/[^)\s]+)\)/g
 const COMMIT_LINK_PATTERN = /\[([^\]]+)\]\((https:\/\/github\.com\/[^)\s]+)\)/g
 
 const escapeHtml = (value) =>
@@ -106,21 +106,24 @@ const renderChanges = (changes) => {
         .join('')
 }
 
+const container = document.getElementById('release-notes')
 const [{version}, {releases}] = await Promise.all([
     fetch('/content/version.generated.json').then((response) => response.json()),
-    fetch('/content/release-notes.generated.json').then((response) => response.json()),
+    fetch(container.dataset.source).then((response) => response.json()),
 ])
 
-document.getElementById('current-version').textContent = version
-document.getElementById('release-notes').innerHTML =
+const currentVersion = document.getElementById('current-version')
+if (currentVersion) currentVersion.textContent = version
+// 버전 업데이트 표 — kibo-ktop 퍼블리싱 인덱스와 같은 구성: 버전 | 릴리스 | 변경사항, 최신 버전 행 강조, 높이 400 안에서 스크롤.
+container.innerHTML =
     releases.length === 0
         ? '<p class="muted">아직 릴리스가 없습니다. work → main 머지 후 GitHub Actions 가 첫 릴리스를 만듭니다.</p>'
-        : releases
+        : `<div class="release-table${container.dataset.full ? ' is-full' : ''}" role="region" aria-labelledby="release-notes-title"><table><caption class="sr-only">버전별 릴리스 날짜와 주요 변경사항</caption><thead><tr><th scope="col" class="col-version">버전</th><th scope="col" class="col-date">릴리스</th><th scope="col">변경사항</th></tr></thead><tbody>${releases
               .map(
-                  (release) =>
-                      `<section class="card release"><h3>${release.version} <span class="muted">${release.releasedAt}</span></h3>${renderChanges(release.changes)}</section>`,
+                  (release, index) =>
+                      `<tr${index === 0 ? ' class="is-latest"' : ''}><th scope="row" class="col-version">${escapeHtml(release.version)}</th><td class="col-date"><time datetime="${escapeHtml(release.releasedAt)}">${escapeHtml(release.releasedAt)}</time></td><td>${renderChanges(release.changes)}</td></tr>`,
               )
-              .join('')
+              .join('')}</tbody></table></div>`
 
 // AI 적용 내용 — 원본처럼 카드에 펼치지 않고 버튼 → 창(텍스트 복사)으로 보인다.
 const dialog = document.createElement('dialog')

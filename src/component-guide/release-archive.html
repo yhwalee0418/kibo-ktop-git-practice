@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>버전 업데이트 아카이브 | 연습 저장소</title>
+        <link rel="stylesheet" href="/styles.css" />
+    </head>
+    <body>
+        <main>
+            <h1 id="release-notes-title">버전 업데이트 아카이브</h1>
+            <p class="muted">첫 버전부터 모든 릴리스를 최신순으로 보여 줍니다. 현재 버전 <span class="version" id="current-version">-</span></p>
+            <div id="release-notes" data-source="/content/release-notes-archive.generated.json" data-full="true"><p class="muted">불러오는 중…</p></div>
+            <p><a href="/">← 퍼블리싱 인덱스로</a></p>
+        </main>
+        <script type="module" src="/release-notes.js"></script>
+    </body>
+</html>

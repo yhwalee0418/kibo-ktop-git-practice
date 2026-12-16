@@ -12,21 +12,26 @@
             <h1>퍼블리싱 인덱스</h1>
             <p class="muted">현재 버전 <span class="version" id="current-version">-</span></p>
 
-            <h2>화면 목록</h2>
+            <h2>화면 목록 <span class="handoff-tag is-in">frontend-handoff 전달</span></h2>
+            <p class="muted">아래 화면은 모두 frontend-handoff 로 개발자에게 전달됩니다. 릴리즈 카드는 이 화면들의 변경만 씁니다.</p>
             <table>
                 <thead>
-                    <tr><th>화면</th><th>경로</th></tr>
+                    <tr><th>화면</th><th>경로</th><th>frontend-handoff</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>메인</td><td><a href="/pages/main.html">/pages/main.html</a></td></tr>
-                    <tr><td>로그인</td><td><a href="/pages/login.html">/pages/login.html</a></td></tr>
-                    <tr><td>컴포넌트 가이드</td><td><a href="/component-guide/">/component-guide/</a></td></tr>
+                    <tr><td>메인</td><td><a href="/pages/main.html">/pages/main.html</a></td><td><span class="badge badge-success">전달</span></td></tr>
+                    <tr><td>로그인</td><td><a href="/pages/login.html">/pages/login.html</a></td><td><span class="badge badge-success">전달</span></td></tr>
+                    <tr><td>컴포넌트 가이드</td><td><a href="/component-guide/">/component-guide/</a></td><td><span class="badge badge-success">전달</span> <span class="muted">퍼블리셔용 안내 상자는 전달되지 않음</span></td></tr>
                 </tbody>
             </table>
 
 
-            <h2>릴리즈 노트</h2>
-            <div id="release-notes"><p class="muted">불러오는 중…</p></div>
+            <h2 id="release-notes-title">버전 업데이트 <span class="handoff-tag is-in">frontend-handoff 전달</span></h2>
+            <ul class="section-desc">
+                <li>버전별 주요 개선 사항과 변경 내용을 최신순으로 안내합니다.</li>
+                <li>최근 30개 버전만 표시합니다. 첫 버전부터의 전체 기록은 <a href="/component-guide/release-archive.html">버전 업데이트 아카이브</a>에서 확인합니다.</li>
+            </ul>
+            <div id="release-notes" data-source="/content/release-notes.generated.json"><p class="muted">불러오는 중…</p></div>
         </main>
         <script type="module" src="/release-notes.js"></script>
     </body>

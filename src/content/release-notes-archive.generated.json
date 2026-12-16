@@ -1,6 +1,13 @@
 {
     "releases": [
         {
+            "version": "v0.0.4",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "버전 업데이트 표 · 전달 구분 표시를 kibo-ktop 과 같게 맞춤"
+            ]
+        },
+        {
             "version": "v0.0.3",
             "releasedAt": "2026-12-16",
             "changes": [
