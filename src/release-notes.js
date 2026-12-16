@@ -115,7 +115,7 @@ const renderChanges = (changes) => {
 
 // 지난 버전은 카드를 그대로 두고 접어 둔다 — 최신 버전만 펼쳐 보이고, 나머지는 눌러서 연다.
 // 접힌 줄에는 작업 이름과 카드 수를 보여 어떤 릴리스였는지 바로 알 수 있게 한다.
-const renderCollapsed = (changes) => {
+const renderCollapsed = (changes, open = false) => {
     const groups = changes.filter((change) => typeof change === 'object' && change.type === 'group').map((change) => change.title)
     const cardCount = changes.filter((change) => typeof change === 'object' && change.type === 'handoff').length
     const plain = changes.filter((change) => typeof change === 'string' && !change.startsWith(WORK_NATURE_PREFIX) && change !== '카드는 작업할 순서대로 나열했습니다.')
@@ -123,7 +123,7 @@ const renderCollapsed = (changes) => {
         groups.length > 0
             ? `${escapeHtml(groups.join(' · '))} <span class="muted">작업 ${groups.length}개 · 카드 ${cardCount}개</span>`
             : `${escapeHtml(plain.slice(0, 1).join(''))} <span class="muted">변경 ${changes.length}건</span>`
-    return `<details class="release-collapse"><summary>${summary}</summary><div class="release-collapse-body">${renderChanges(changes)}</div></details>`
+    return `<details class="release-collapse"${open ? ' open' : ''}><summary>${summary}</summary><div class="release-collapse-body">${renderChanges(changes)}</div></details>`
 }
 
 const container = document.getElementById('release-notes')
@@ -135,6 +135,10 @@ const [{version}, {releases}] = await Promise.all([
 const currentVersion = document.getElementById('current-version')
 if (currentVersion) currentVersion.textContent = version
 // 버전 업데이트 표 — kibo-ktop 퍼블리싱 인덱스와 같은 구성: 버전 | 릴리스 | 변경사항, 최신 버전 행 강조. 높이 제한 없이 모두 보인다.
+// 맨 위 버전에 카드가 없으면(전달 파일 없이 릴리스한 버전) 카드가 있는 가장 최근 버전도 펼쳐 둔다.
+// 그래야 맨 위가 한 줄짜리여도 마지막 작업 카드가 접혀서 안 보이는 일이 없다.
+const hasCards = (release) => release.changes.some((change) => typeof change === 'object' && change.type === 'handoff')
+const latestCardIndex = releases.findIndex(hasCards)
 container.innerHTML =
     releases.length === 0
         ? '<p class="muted">아직 릴리스가 없습니다. work → main 머지 후 GitHub Actions 가 첫 릴리스를 만듭니다.</p>'
@@ -142,7 +146,7 @@ container.innerHTML =
               .map(
                   (release, index) =>
                       // npm run preview 로 만든 줄도 kibo-ktop 처럼 릴리스된 줄과 똑같이 보인다(따로 표시하지 않음).
-                      `<tr${index === 0 ? ' class="is-latest"' : ''}><th scope="row" class="col-version">${escapeHtml(release.version)}</th><td class="col-date"><time datetime="${escapeHtml(release.releasedAt)}">${escapeHtml(release.releasedAt)}</time></td><td>${index === 0 ? renderChanges(release.changes) : renderCollapsed(release.changes)}</td></tr>`,
+                      `<tr${index === 0 ? ' class="is-latest"' : ''}><th scope="row" class="col-version">${escapeHtml(release.version)}</th><td class="col-date"><time datetime="${escapeHtml(release.releasedAt)}">${escapeHtml(release.releasedAt)}</time></td><td>${index === 0 ? renderChanges(release.changes) : renderCollapsed(release.changes, index === latestCardIndex)}</td></tr>`,
               )
               .join('')}</tbody></table></div>`
 

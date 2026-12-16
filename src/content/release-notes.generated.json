@@ -1,6 +1,77 @@
 {
     "releases": [
         {
+            "version": "v0.1.4",
+            "releasedAt": "2026-12-16",
+            "changes": [
+                "카드는 작업할 순서대로 나열했습니다.",
+                {
+                    "type": "group",
+                    "title": "버전 업데이트 표 — 접힌 줄 정리 · 카드 있는 최근 버전 펼침"
+                },
+                "작업 성격: 표시 개선 / 검토: 가볍게 — 버전 업데이트 표의 접힌 줄 모양과 펼치는 기준만 바뀜, 데이터 변화 없음",
+                "확인 화면: [퍼블리싱 인덱스](/publishing-guide/)",
+                {
+                    "type": "handoff",
+                    "mode": "diff",
+                    "title": "[스타일] 접힌 버전 줄의 ▸ 와 요약 글 붙이기",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/styles.css"
+                        },
+                        {
+                            "label": "변경",
+                            "value": ".release-collapse > summary 를 flex 에서 일반 글 흐름으로 바꾸고 왼쪽 여백 18px\n▸ · ▾ 를 줄 앞에 고정(position: absolute)\n요약 뒤 '작업 n개 · 카드 n개' 앞 간격 6px"
+                        },
+                        {
+                            "label": "결과",
+                            "value": "요약 글이 길어 줄이 넘어가도 ▸ 가 혼자 떨어지지 않고 글이 ▸ 옆에서 이어짐"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/) · [버전 업데이트 아카이브](/component-guide/release-archive.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/e0b8cad0414504a598e2ceb159e6a256a51c4e78)"
+                        }
+                    ]
+                },
+                {
+                    "type": "handoff",
+                    "mode": "overwrite",
+                    "title": "[문서] 카드가 있는 최근 버전도 펼침",
+                    "details": [
+                        {
+                            "label": "대상",
+                            "value": "src/release-notes.js"
+                        },
+                        {
+                            "label": "적용",
+                            "value": "지정한 파일만 교체"
+                        },
+                        {
+                            "label": "함께 작업",
+                            "value": "위 styles.css 와 한 번에 적용"
+                        },
+                        {
+                            "label": "내용",
+                            "value": "맨 위 버전에 카드가 없으면(전달 파일 없이 릴리스한 버전) 카드가 있는 가장 최근 버전도 펼친 채로 보임, 그 줄도 눌러서 접을 수 있음"
+                        },
+                        {
+                            "label": "확인 화면",
+                            "value": "[퍼블리싱 인덱스](/publishing-guide/) · [버전 업데이트 아카이브](/component-guide/release-archive.html)"
+                        },
+                        {
+                            "label": "커밋",
+                            "value": "[변경사항 보기](https://github.com/yhwalee0418/kibo-ktop-git-practice/commit/89d657cdbc6a280905fe908a0829e66162cbb77b)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "version": "v0.1.3",
             "releasedAt": "2026-12-16",
             "changes": [
